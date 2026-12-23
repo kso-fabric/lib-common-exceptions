@@ -33,6 +33,7 @@ Choose the appropriate dependency and specify its version directly or through Ma
 | `ConflictException` | 409 Conflict |
 | `ChecksumMismatchException` | 422 Unprocessable Content |
 | `InsufficientStorageException` | 507 Insufficient Storage |
+| `ServiceUnavailableException`| 503 Service Unavailable |
 
 The starter also maps `ConstraintViolationException` to HTTP 400.
 
