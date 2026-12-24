@@ -72,6 +72,14 @@ public class GlobalExceptionHandler {
         );
     }
 
+    @ExceptionHandler(UnsupportedMediaTypeException.class)
+    public ProblemDetail handleUnsupportedMediaType(UnsupportedMediaTypeException e) {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNSUPPORTED_MEDIA_TYPE,
+                e.getMessage()
+        );
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleMethodArgumentNotValid(MethodArgumentNotValidException e) {
         var detail = e.getBindingResult().getFieldErrors().stream()
