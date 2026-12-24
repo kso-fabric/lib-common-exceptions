@@ -1,7 +1,14 @@
 package cz.kso.fabric.common.exceptions;
 
-public class InsufficientStorageException extends RuntimeException {
+import cz.kso.fabric.common.exceptions.annotations.HttpException;
+
+@HttpException(status = 507)
+public class InsufficientStorageException extends FabricRuntimeException {
     public InsufficientStorageException() {
-        super();
+        super("Insufficient storage");
+    }
+
+    public InsufficientStorageException(String format, Object... args) {
+        super(format, args);
     }
 }

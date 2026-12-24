@@ -1,6 +1,9 @@
 package cz.kso.fabric.common.exceptions;
 
-public class ServiceUnavailableException extends RuntimeException {
+import cz.kso.fabric.common.exceptions.annotations.HttpException;
+
+@HttpException(status = 503)
+public class ServiceUnavailableException extends FabricRuntimeException {
     public ServiceUnavailableException(String message, Throwable cause) {
         super(message, cause);
     }
