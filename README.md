@@ -54,7 +54,7 @@ All Fabric exceptions extend `FabricRuntimeException`, a common abstract runtime
 ## Usage
 
 ```java
-throw new NotFoundException("Coin", id);
+throw new NotFoundException(id, "Coin");
 throw new BadRequestException("Invalid range: %s", field);
 throw new ServiceUnavailableException("Storage request failed", cause);
 ```
