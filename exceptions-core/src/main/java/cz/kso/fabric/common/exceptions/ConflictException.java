@@ -1,5 +1,8 @@
 package cz.kso.fabric.common.exceptions;
 
+import cz.kso.fabric.common.exceptions.anotations.HttpException;
+
+@HttpException(status = 409)
 public class ConflictException extends FabricRuntimeException {
 
     public ConflictException(String message) {

@@ -1,5 +1,8 @@
 package cz.kso.fabric.common.exceptions;
 
+import cz.kso.fabric.common.exceptions.anotations.HttpException;
+
+@HttpException(status = 415)
 public class UnsupportedMediaTypeException extends FabricRuntimeException {
 
     public UnsupportedMediaTypeException(String contentType) {

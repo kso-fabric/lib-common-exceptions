@@ -1,5 +1,6 @@
 package cz.kso.fabric.common.exceptions;
 
+import cz.kso.fabric.common.exceptions.anotations.HttpException;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -16,43 +17,23 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(NotFoundException.class)
-    public ProblemDetail handleNotFound(NotFoundException e) {
-        return ProblemDetail.forStatusAndDetail(
-                HttpStatus.NOT_FOUND,
-                e.getMessage()
-        );
-    }
+    @ExceptionHandler(FabricRuntimeException.class)
+    public ProblemDetail handleFabricException(FabricRuntimeException e) {
+        var annotation = e.getClass().getAnnotation(HttpException.class);
 
-    @ExceptionHandler(ConflictException.class)
-    public ProblemDetail handleConflict(ConflictException e) {
-        return ProblemDetail.forStatusAndDetail(
-                HttpStatus.CONFLICT,
-                e.getMessage()
-        );
-    }
+        var status = annotation != null
+                ? HttpStatus.valueOf(annotation.status())
+                : HttpStatus.INTERNAL_SERVER_ERROR;
 
-    @ExceptionHandler(BadRequestException.class)
-    public ProblemDetail handleBadRequest(BadRequestException e) {
-        return ProblemDetail.forStatusAndDetail(
-                HttpStatus.BAD_REQUEST,
-                e.getMessage()
-        );
-    }
+        if (status.is5xxServerError()) {
+            log.error("Fabric exception", e);
+        }
 
-    @ExceptionHandler(ChecksumMismatchException.class)
-    public ProblemDetail handleCheckSumMismatch(ChecksumMismatchException e) {
         return ProblemDetail.forStatusAndDetail(
-                HttpStatus.UNPROCESSABLE_CONTENT,
-                e.getMessage()
-        );
-    }
-
-    @ExceptionHandler(InsufficientStorageException.class)
-    public ProblemDetail handleInsufficientStorage(InsufficientStorageException e) {
-        return ProblemDetail.forStatusAndDetail(
-                HttpStatus.INSUFFICIENT_STORAGE,
-                e.getMessage()
+                status,
+                status == HttpStatus.INTERNAL_SERVER_ERROR
+                        ? "Internal server error"
+                        : e.getMessage()
         );
     }
 
@@ -60,22 +41,6 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleConstraintViolation(ConstraintViolationException e) {
         return ProblemDetail.forStatusAndDetail(
                 HttpStatus.BAD_REQUEST,
-                e.getMessage()
-        );
-    }
-
-    @ExceptionHandler(ServiceUnavailableException.class)
-    public ProblemDetail handleServiceUnavailable(ServiceUnavailableException e) {
-        return ProblemDetail.forStatusAndDetail(
-                HttpStatus.SERVICE_UNAVAILABLE,
-                e.getMessage()
-        );
-    }
-
-    @ExceptionHandler(UnsupportedMediaTypeException.class)
-    public ProblemDetail handleUnsupportedMediaType(UnsupportedMediaTypeException e) {
-        return ProblemDetail.forStatusAndDetail(
-                HttpStatus.UNSUPPORTED_MEDIA_TYPE,
                 e.getMessage()
         );
     }

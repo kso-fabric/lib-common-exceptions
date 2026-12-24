@@ -1,5 +1,8 @@
 package cz.kso.fabric.common.exceptions;
 
+import cz.kso.fabric.common.exceptions.anotations.HttpException;
+
+@HttpException(status = 422)
 public class ChecksumMismatchException extends FabricRuntimeException {
     public ChecksumMismatchException() {
         super("Content checksum does not match");
