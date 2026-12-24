@@ -1,6 +1,6 @@
 package cz.kso.fabric.common.exceptions;
 
-import cz.kso.fabric.common.exceptions.anotations.HttpException;
+import cz.kso.fabric.common.exceptions.annotations.HttpException;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -21,9 +21,10 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleFabricException(FabricRuntimeException e) {
         var annotation = e.getClass().getAnnotation(HttpException.class);
 
-        var status = annotation != null
-                ? HttpStatus.valueOf(annotation.status())
-                : HttpStatus.INTERNAL_SERVER_ERROR;
+        var status = annotation != null ? HttpStatus.resolve(annotation.status()) : null;
+        if (status == null) {
+            status = HttpStatus.INTERNAL_SERVER_ERROR;
+        }
 
         if (status.is5xxServerError()) {
             log.error("Fabric exception", e);

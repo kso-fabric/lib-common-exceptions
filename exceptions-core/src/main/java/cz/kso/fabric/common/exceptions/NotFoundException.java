@@ -1,13 +1,13 @@
 package cz.kso.fabric.common.exceptions;
 
-import cz.kso.fabric.common.exceptions.anotations.HttpException;
+import cz.kso.fabric.common.exceptions.annotations.HttpException;
 
 import java.util.UUID;
 
 @HttpException(status = 404)
 public class NotFoundException extends FabricRuntimeException {
 
-    public NotFoundException(String resource, UUID id) {
+    public NotFoundException(UUID id, String resource) {
         super("%s with ID %s not found", resource, id);
     }
 

@@ -1,4 +1,4 @@
-package cz.kso.fabric.common.exceptions.anotations;
+package cz.kso.fabric.common.exceptions.annotations;
 
 import java.lang.annotation.*;
 
